@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三千佳丽唐诗宋词导航入口_古典诗词分类索引_唐诗宋词名篇与词牌专题</title>
+<meta name="description" content="三千佳丽唐诗宋词导航入口提供唐诗宋词分类索引，涵盖盛唐边塞、宋词婉约、词牌格律、名篇赏析与诗人词人档案，适合古典诗词爱好者按主题检索与延伸阅读。">
+<meta name="keywords" content="古典诗词分类索引,唐诗名篇赏析,宋词词牌格律,诗人词人档案,边塞田园诗">
+<style>
+:root{
+  --ink:#1c1a17;
+  --ink-2:#3d3830;
+  --muted:#6f6659;
+  --line:#d9d1c2;
+  --line-soft:#e8e1d4;
+  --paper:#f7f3ea;
+  --paper-2:#fffdf8;
+  --panel:#fffdf8;
+  --brand:#8a2f22;
+  --brand-2:#a8432f;
+  --brand-soft:#f2e2da;
+  --gold:#b48a3c;
+  --gold-soft:#f6ecd8;
+  --jade:#2f6b5e;
+  --jade-soft:#e2efe9;
+  --shadow:0 1px 2px rgba(60,45,25,.06),0 8px 24px rgba(60,45,25,.07);
+  --radius:10px;
+  --radius-sm:6px;
+  --wrap:1320px;
+  --ann-h:38px;
+  --head-h:64px;
+  --serif:"Songti SC","STSong","SimSun","Noto Serif SC",Georgia,serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;inset:0;
+  background:
+    radial-gradient(1200px 500px at 12% -10%,rgba(180,138,60,.10),transparent 60%),
+    radial-gradient(900px 420px at 92% 4%,rgba(138,47,34,.07),transparent 62%);
+  pointer-events:none;z-index:0;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.35;color:var(--ink);margin:0}
+p{margin:0 0 .9em}
+ul,ol{margin:0 0 .9em;padding-left:1.25em}
+li{margin:.2em 0}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px;border-radius:3px}
+
+/* ---------- 吸顶公告条 + 页头 ---------- */
+.sticky-top{position:sticky;top:0;z-index:60}
+.annbar{
+  height:var(--ann-h);
+  display:flex;align-items:center;
+  background:linear-gradient(90deg,#2b211a,#3a2b20 55%,#4a3423);
+  color:#f4e8d3;font-size:13px;
+  border-bottom:1px solid rgba(244,232,211,.14);
+}
+.annbar .wrap{display:flex;align-items:center;gap:14px;min-width:0}
+.annbar .tag{
+  flex:0 0 auto;background:var(--gold);color:#2b211a;
+  font-weight:700;font-size:11.5px;letter-spacing:.08em;
+  padding:2px 8px;border-radius:3px;
+}
+.annbar p{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.annbar a{color:#ffe6b8;text-decoration:none;border-bottom:1px dashed rgba(255,230,184,.5)}
+.annbar a:hover{border-bottom-style:solid}
+.annbar .ann-more{margin-left:auto;flex:0 0 auto;font-size:12.5px;color:#d9c6a5}
+
+.head{
+  height:var(--head-h);
+  background:rgba(255,253,248,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.head .wrap{display:flex;align-items:center;gap:20px;height:100%}
+.brand{display:flex;align-items:center;gap:10px;flex:0 0 auto;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand svg{display:block}
+.brand-name{
+  font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.06em;
+  color:var(--brand);white-space:nowrap;
+}
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:.18em;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px;margin-left:8px;overflow:hidden}
+.nav a{
+  padding:6px 10px;color:var(--ink-2);font-size:14px;border-radius:var(--radius-sm);
+  white-space:nowrap;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.head-tools{margin-left:auto;display:flex;align-items:center;gap:10px}
+.search{position:relative;display:flex;align-items:center}
+.search input{
+  width:190px;padding:7px 30px 7px 11px;font-size:13.5px;font-family:var(--sans);
+  border:1px solid var(--line);border-radius:20px;background:var(--paper-2);color:var(--ink);
+}
+.search input::placeholder{color:#a49a89}
+.search button{
+  position:absolute;right:4px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border:0;background:transparent;cursor:pointer;
+  display:grid;place-items:center;color:var(--muted);border-radius:50%;
+}
+.search button:hover{color:var(--brand)}
+.menu-btn{
+  display:none;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);
+  border-radius:var(--radius-sm);padding:6px 10px;font-size:13.5px;cursor:pointer;font-family:var(--sans);
+}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+[id]{scroll-margin-top:calc(var(--ann-h) + var(--head-h) + 16px)}
+
+/* ---------- 首屏 ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,#fffdf8 0%,#f6efe2 100%);}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:36px;
+  padding-top:44px;padding-bottom:44px;align-items:center}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;font-size:12.5px;letter-spacing:.16em;
+  color:var(--brand);background:var(--brand-soft);padding:4px 12px;border-radius:20px;
+  margin-bottom:16px;font-weight:600;
+}
+.hero h1{
+  font-size:clamp(30px,4.1vw,46px);letter-spacing:.04em;margin-bottom:14px;
+  color:#221c15;
+}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero-lead{font-size:16px;color:var(--ink-2);max-width:36em;margin-bottom:20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:24px;
+  font-size:14px;font-weight:600;border:1px solid transparent;transition:.18s;
+}
+.btn-primary{background:var(--brand);color:#fff8ef;box-shadow:0 4px 14px rgba(138,47,34,.22)}
+.btn-primary:hover{background:var(--brand-2);text-decoration:none}
+.btn-ghost{background:transparent;color:var(--ink-2);border-color:var(--line)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.hero-stats{display:flex;flex-wrap:wrap;gap:22px;padding-top:14px;border-top:1px dashed var(--line)}
+.hero-stats div{font-size:12.5px;color:var(--muted)}
+.hero-stats strong{display:block;font-family:var(--serif);font-size:20px;color:var(--brand);line-height:1.3}
+.hero-art{position:relative;display:grid;place-items:center;min-height:290px}
+.hero-art svg{width:100%;max-width:430px;height:auto;filter:drop-shadow(0 10px 24px rgba(80,55,30,.13))}
+
+/* ---------- 主布局：三栏门户 ---------- */
+.layout{
+  display:grid;
+  grid-template-columns:180px minmax(0,1fr) 260px;
+  gap:26px;
+  padding-top:28px;padding-bottom:40px;
+  align-items:start;
+  position:relative;z-index:1;
+}
+.rail{position:sticky;top:calc(var(--ann-h) + var(--head-h) + 16px)}
+.rail-card{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.rail-title{
+  font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.1em;
+  padding:11px 14px;border-bottom:1px solid var(--line-soft);
+  background:linear-gradient(180deg,#fdf8ee,#f8f1e3);color:var(--ink-2);
+  display:flex;align-items:center;gap:7px;
+}
+.rail-title::before{content:"";width:3px;height:13px;background:var(--brand);border-radius:2px}
+.chan-list{list-style:none;margin:0;padding:6px}
+.chan-list a{
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  padding:6px 9px;border-radius:var(--radius-sm);font-size:13.5px;color:var(--ink-2);
+}
+.chan-list a:hover{background:var(--brand-soft);color:var(--brand);text-decoration:none}
+.chan-list a span{font-size:11.5px;color:#a49a89;font-variant-numeric:tabular-nums}
+.chan-list a:hover span{color:var(--brand-2)}
+
+.aux-block{padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+.aux-block:last-child{border-bottom:0}
+.aux-h{font-size:12.5px;letter-spacing:.12em;color:var(--muted);margin-bottom:8px;font-weight:700}
+.hot-list{list-style:none;margin:0;padding:0;counter-reset:h}
+.hot-list li{display:flex;gap:8px;padding:5px 0;font-size:13px;line-height:1.5;align-items:flex-start}
+.hot-list li::before{
+  counter-increment:h;content:counter(h);
+  flex:0 0 17px;height:17px;margin-top:2px;border-radius:3px;
+  background:var(--line-soft);color:var(--ink-2);
+  font-size:11px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;
+}
+.hot-list li:nth-child(-n+3)::before{background:var(--brand);color:#fff6ec}
+.hot-list a{color:var(--ink-2)}
+.hot-list a:hover{color:var(--brand)}
+.hot-list em{font-style:normal;color:#a49a89;font-size:11.5px;margin-left:auto;white-space:nowrap;padding-left:6px}
+
+.updates{list-style:none;margin:0;padding:0}
+.updates li{display:flex;gap:8px;padding:6px 0;font-size:12.5px;border-bottom:1px dashed var(--line-soft);line-height:1.55}
+.updates li:last-child{border-bottom:0}
+.updates time{flex:0 0 34px;color:var(--gold);font-weight:700;font-variant-numeric:tabular-nums}
+
+.tag-cloud{display:flex;flex-wrap:wrap;gap:6px}
+.tag-cloud a{
+  font-size:12px;padding:3px 9px;border-radius:14px;background:var(--gold-soft);
+  color:#7a5a1e;border:1px solid #ecdcba;
+}
+.tag-cloud a:hover{background:var(--brand-soft);color:var(--brand);border-color:#e2c4b8;text-decoration:none}
+
+/* ---------- 主栏通用 ---------- */
+.main-col{min-width:0;display:flex;flex-direction:column;gap:26px}
+.sec{
+  background:var(--panel);border:1px solid var(--line-soft);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:22px 24px 24px;
+}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:6px}
+.sec-head h2{
+  font-size:21px;letter-spacing:.03em;display:flex;align-items:center;gap:9px;
+}
+.sec-head h2::before{content:"";width:4px;height:19px;background:linear-gradient(180deg,var(--brand),var(--gold));border-radius:2px}
+.sec-note{font-size:12.5px;color:var(--muted);margin-bottom:16px;padding-left:13px}
+.sec-more{font-size:13px;white-space:nowrap;color:var(--brand-2)}
+
+/* 概览 */
+.overview{font-size:14.5px;color:var(--ink-2);column-gap:30px}
+.overview p:last-child{margin-bottom:0}
+.overview b{color:var(--ink);font-weight:600}
+.overview .ov-lead{
+  font-family:var(--serif);font-size:16px;color:var(--brand);border-left:3px solid var(--gold);
+  padding-left:12px;margin-bottom:12px;
+}
+
+/* 卡片网格 */
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{
+  border:1px solid var(--line-soft);border-radius:var(--radius-sm);overflow:hidden;
+  background:#fffefa;display:flex;flex-direction:column;transition:.2s;
+}
+.card:hover{border-color:#d8c2ab;box-shadow:0 6px 18px rgba(90,65,35,.10);transform:translateY(-1px)}
+.card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--line-soft)}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:11px 13px 13px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-type{
+  align-self:flex-start;font-size:11px;letter-spacing:.06em;padding:1px 7px;border-radius:3px;
+  background:var(--jade-soft);color:var(--jade);font-weight:600;
+}
+.card h3{font-size:15.5px;letter-spacing:.02em}
+.card h3 a{color:var(--ink)}
+.card h3 a:hover{color:var(--brand);text-decoration:none}
+.card p{font-size:12.8px;color:var(--muted);line-height:1.65;margin:0}
+.card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+.card-tags span{font-size:11px;color:#8a7a63;background:#f4eee2;padding:1px 6px;border-radius:3px}
+.card-meta{
+  display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#a49a89;
+  border-top:1px dashed var(--line-soft);padding-top:7px;margin-top:4px;font-variant-numeric:tabular-nums;
+}
+.card-meta b{color:var(--brand);font-weight:700}
+
+/* 动态列表 */
+.feed{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.feed-item{
+  display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line-soft);font-size:13.5px;
+}
+.feed-item:nth-last-child(-n+2){border-bottom:0}
+.feed-dot{flex:0 0 7px;height:7px;margin-top:8px;border-radius:50%;background:var(--gold)}
+.feed-item.new .feed-dot{background:var(--brand);box-shadow:0 0 0 3px rgba(138,47,34,.12)}
+.feed-item a{font-weight:600;color:var(--ink-2)}
+.feed-item a:hover{color:var(--brand)}
+.feed-item span{color:var(--muted);font-size:12.5px}
+.feed-item time{margin-left:auto;flex:0 0 auto;font-size:11.5px;color:#a49a89;font-variant-numeric:tabular-nums}
+
+/* 分类入口 */
+.cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.cat{
+  display:block;padding:11px 12px;border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  background:linear-gradient(180deg,#fffefa,#faf5ea);transition:.18s;
+}
+.cat:hover{border-color:var(--brand);background:var(--brand-soft);text-decoration:none}
+.cat b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);letter-spacing:.04em}
+.cat small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.cat em{font-style:normal;font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}
+
+/* 深度解析 */
+.deep{font-size:14.5px;color:var(--ink-2)}
+.deep h3{
+  font-size:16.5px;margin:18px 0 8px;padding-left:11px;border-left:3px solid var(--gold);
+  letter-spacing:.02em;
+}
+.deep h3:first-of-type{margin-top:6px}
+.deep ul{padding-left:1.15em}
+.deep li{margin:.28em 0}
+.deep .cmp{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px;
+}
+.cmp-panel{
+  border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:12px 14px;background:#fffefa;
+}
+.cmp-panel h4{font-size:13.5px;color:var(--brand);margin-bottom:6px;letter-spacing:.04em}
+.cmp-panel p{font-size:12.8px;color:var(--muted);margin:0;line-height:1.65}
+
+/* 体验路径 编号步骤 */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s;display:grid;gap:12px}
+.steps li{
+  counter-increment:s;position:relative;padding:12px 14px 12px 52px;
+  border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:#fffefa;
+}
+.steps li::before{
+  content:counter(s);position:absolute;left:14px;top:12px;
+  width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff6ec;
+  font-family:var(--serif);font-size:13px;font-weight:700;display:grid;place-items:center;
+}
+.steps b{display:block;font-family:var(--serif);font-size:14.5px;color:var(--ink);margin-bottom:2px}
+.steps span{font-size:13px;color:var(--muted);line-height:1.65}
+
+/* FAQ */
+details.faq{
+  border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:#fffefa;
+  margin-bottom:9px;overflow:hidden;
+}
+details.faq[open]{border-color:#dcc7b3;background:#fffdf7}
+details.faq summary{
+  cursor:pointer;padding:11px 14px;font-size:14px;font-weight:600;color:var(--ink-2);
+  list-style:none;display:flex;align-items:center;gap:9px;
+}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::before{
+  content:"问";flex:0 0 19px;height:19px;border-radius:3px;background:var(--brand-soft);color:var(--brand);
+  font-size:11px;display:grid;place-items:center;font-weight:700;
+}
+details.faq summary::after{
+  content:"+";margin-left:auto;color:var(--gold);font-size:17px;line-height:1;font-weight:400;
+}
+details.faq[open] summary::after{content:"−"}
+details.faq .a{padding:0 14px 12px 42px;font-size:13.3px;color:var(--muted);line-height:1.75}
+
+/* 评论 */
+.comments{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmt{
+  border:1px solid var(--line-soft);border-radius:var(--radius-sm);padding:11px 13px;background:#fffefa;
+}
+.cmt-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.avatar{
+  flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--serif);font-size:12px;color:#fff8ef;font-weight:700;
+}
+.cmt-top b{font-size:13px;color:var(--ink-2);font-weight:600}
+.cmt-top time{margin-left:auto;font-size:11px;color:#a49a89}
+.cmt p{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
+.cmt p em{font-style:normal;color:var(--brand-2)}
+
+/* 相关资讯 */
+.news{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.news-item{display:flex;gap:11px;border:1px solid var(--line-soft);border-radius:var(--radius-sm);
+  padding:10px;background:#fffefa;transition:.18s}
+.news-item:hover{border-color:#dcc7b3;box-shadow:0 4px 14px rgba(90,65,35,.08)}
+.news-item img{flex:0 0 96px;width:96px;height:72px;object-fit:cover;border-radius:4px;background:var(--line-soft)}
+.news-item h3{font-size:14px;line-height:1.45;margin-bottom:3px}
+.news-item h3 a{color:var(--ink)}
+.news-item h3 a:hover{color:var(--brand);text-decoration:none}
+.news-item p{font-size:12.3px;color:var(--muted);margin:0;line-height:1.6}
+.news-item time{display:block;font-size:11px;color:var(--gold);margin-top:4px;font-variant-numeric:tabular-nums}
+
+/* 相关推荐 标签索引 */
+.reco{display:flex;flex-wrap:wrap;gap:8px}
+.reco a{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 13px;
+  border:1px solid var(--line);border-radius:20px;background:#fffefa;color:var(--ink-2);
+}
+.reco a:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);text-decoration:none}
+.reco a i{font-style:normal;font-size:11px;color:var(--gold)}
+
+/* 榜单 */
+.rank{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;list-style:none;padding:0;margin:0;counter-reset:r}
+.rank li{
+  counter-increment:r;display:flex;align-items:center;gap:10px;padding:8px 0;
+  border-bottom:1px dashed var(--line-soft);font-size:13.5px;
+}
+.rank li::before{
+  content:counter(r);flex:0 0 20px;height:20px;border-radius:4px;background:#f1ead9;color:#8a7a63;
+  font-size:11.5px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums;
+}
+.rank li:nth-child(-n+4)::before{background:var(--brand);color:#fff6ec}
+.rank a{color:var(--ink-2);font-weight:600}
+.rank a:hover{color:var(--brand)}
+.rank .bar{
+  margin-left:auto;flex:0 0 74px;height:5px;border-radius:3px;background:#efe7d7;overflow:hidden;
+}
+.rank .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--brand));border-radius:3px}
+
+/* 搜索无结果 */
+.no-result{
+  display:none;padding:14px;border:1px dashed var(--line);border-radius:var(--radius-sm);
+  background:var(--gold-soft);color:#7a5a1e;font-size:13.5px;margin-top:10px;
+}
+.no-result.show{display:block}
+.is-hidden{display:none !important}
+
+/* ---------- 页尾 ---------- */
+.foot{background:#241d16;color:#d9cdba;margin-top:34px;position:relative;z-index:1}
+.foot .wrap{padding-top:38px;padding-bottom:26px}
+.foot-top{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:28px;padding-bottom:26px;border-bottom:1px solid rgba(217,205,186,.16)}
+.foot h4{font-family:var(--serif);font-size:13.5px;color:#f1e5d1;letter-spacing:.12em;margin-bottom:10px}
+.foot p{font-size:12.5px;color:#a89985;line-height:1.75;margin:0 0 10px}
+.foot ul{list-style:none;padding:0;margin:0}
+.foot li{margin:5px 0}
+.foot ul a{font-size:12.8px;color:#c3b6a2}
+.foot ul a:hover{color:#f1e5d1;text-decoration:none}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-brand span{font-family:var(--serif);font-size:17px;color:#f1e5d1;letter-spacing:.06em}
+.foot-bottom{padding-top:16px;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;font-size:12px;color:#8d8171}
+.foot-bottom a{color:#a89985}
+.foot-bottom .sep{opacity:.4}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .layout{grid-template-columns:170px minmax(0,1fr) 240px;gap:20px}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:1024px){
+  .hero .wrap{grid-template-columns:1fr;gap:18px;padding-top:32px;padding-bottom:32px}
+  .hero-art{order:-1;min-height:0}
+  .hero-art svg{max-width:330px}
+  .layout{grid-template-columns:minmax(0,1fr) 250px;gap:20px}
+  .rail-left{grid-column:1 / -1;position:static}
+  .rail-left .rail-card{display:flex;flex-wrap:wrap;align-items:stretch}
+  .rail-left .rail-title{flex:0 0 100%}
+  .rail-left .chan-list{display:flex;flex-wrap:wrap;gap:4px;padding:8px;width:100%}
+  .rail-left .chan-list li{flex:0 0 auto}
+  .rail-left .chan-list a{gap:6px;padding:5px 11px;border:1px solid var(--line-soft);border-radius:16px}
+  .rail-right{grid-column:2}
+  .feed{grid-template-columns:1fr}
+  .feed-item:nth-last-child(2){border-bottom:1px dashed var(--line-soft)}
+  .nav{display:none}
+  .nav.open{
+    display:flex;position:absolute;left:0;right:0;top:calc(var(--ann-h) + var(--head-h));
+    background:var(--paper-2);border-bottom:1px solid var(--line);flex-wrap:wrap;
+    padding:10px 20px;gap:4px;box-shadow:0 10px 24px rgba(60,45,25,.10);z-index:59;
+  }
+  .menu-btn{display:inline-block}
+  .head .wrap{position:relative}
+  .search input{width:150px}
+}
+@media (max-width:740px){
+  .wrap{padding:0 15px}
+  .annbar{height:auto;min-height:var(--ann-h);padding:6px 0}
+  .annbar p{white-space:normal;line-height:1.5;font-size:12.3px}
+  .annbar .ann-more{display:none}
+  .head{height:auto;min-height:56px}
+  .head .wrap{flex-wrap:wrap;padding-top:8px;padding-bottom:8px;gap:10px}
+  .brand-name{font-size:16px}
+  .brand-sub{display:none}
+  .head-tools{margin-left:auto}
+  .search input{width:118px}
+  .layout{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:18px}
+  .rail-right{grid-column:1;position:static}
+  .main-col{order:1}
+  .rail-right{order:2}
+  .rail-left{order:3}
+  .sec{padding:17px 15px 18px}
+  .sec-head h2{font-size:18.5px}
+  .cards{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:1fr 1fr}
+  .comments,.news,.cmp,.rank{grid-template-columns:1fr}
+  .deep .cmp{grid-template-columns:1fr}
+  .overview{font-size:14px}
+  .hero h1{font-size:27px}
+  .hero-stats{gap:16px}
+  .foot-top{grid-template-columns:1fr 1fr;gap:20px}
+  .foot-top > div:first-child{grid-column:1 / -1}
+  .news-item img{flex:0 0 76px;width:76px;height:62px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="sticky-top">
+  <!-- 吸顶公告条 -->
+  <div class="annbar" role="region" aria-label="站内更新公告">
+    <div class="wrap">
+      <span class="tag">本周更新</span>
+      <p>新增 12 条词牌格律档案 · 《全宋词》婉约卷补录 38 首 · 边塞诗专题开放“高适与岑参对照”双栏阅读</p>
+      <a class="ann-more" href="#updates">查看更新流 →</a>
+    </div>
+  </div>
+
+  <!-- 吸顶页头 -->
+  <header class="head">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="三千佳丽唐诗宋词导航入口 首页">
+        <svg width="34" height="34" viewBox="0 0 40 40" role="img" aria-label="卷轴与折扇组合标志">
+          <rect x="3" y="6" width="34" height="28" rx="5" fill="#8a2f22"/>
+          <rect x="6.5" y="9.5" width="27" height="21" rx="3" fill="#f7f3ea"/>
+          <path d="M11 15.5h18M11 20h13M11 24.5h16" stroke="#b48a3c" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M27.5 12.5c3.4 1.4 5.2 4 5.2 7.5s-1.8 6.1-5.2 7.5" fill="none" stroke="#8a2f22" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="20" cy="20" r="1.6" fill="#8a2f22"/>
+        </svg>
+        <span>
+          <span class="brand-name">三千佳丽唐诗宋词导航入口</span><br>
+          <span class="brand-sub">古 典 诗 词 分 类 索 引</span>
+        </span>
+      </a>
+      <nav class="nav" id="mainNav" aria-label="主导航">
+        <a href="#overview">领域概览</a>
+        <a href="#featured">名篇精选</a>
+        <a href="#updates">更新动态</a>
+        <a href="#cats">分类索引</a>
+        <a href="#deep">深度解析</a>
+        <a href="#guide">阅读路径</a>
+        <a href="#faq">常见问答</a>
+        <a href="#rank">热门榜单</a>
+      </nav>
+      <div class="head-tools">
+        <div class="search" role="search">
+          <label for="siteSearch" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">站内检索条目</label>
+          <input id="siteSearch" type="search" placeholder="检索诗题 / 词牌 / 诗人" autocomplete="off">
+          <button type="button" id="searchBtn" aria-label="执行检索">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.6 10.6 14 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+        </div>
+        <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mainNav">频道</button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- 首屏 -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="hero-eyebrow">唐诗 · 宋词 · 词牌 · 诗人档案</span>
+      <h1>三千佳丽唐诗宋词导航入口</h1>
+      <p class="hero-lead">按题材、词牌与朝代脉络整理古典诗词条目：从盛唐边塞到南宋婉约，从《凉州词》到《声声慢》，每条附体裁标签、代表句与延伸对照，便于逐层检索与精读。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#featured">浏览名篇精选</a>
+        <a class="btn btn-ghost" href="#cats">按分类索引检索</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>1,286</strong>收录条目</div>
+        <div><strong>96</strong>词牌格律档案</div>
+        <div><strong>214</strong>诗人词人小传</div>
+        <div><strong>38</strong>题材专题</div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 420 320" role="img" aria-label="折扇、卷轴与远山构成的首屏主题插图">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdf8ec"/><stop offset="1" stop-color="#f0e4cf"/>
+          </linearGradient>
+          <linearGradient id="fan" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#f3e7d1"/>
+          </linearGradient>
+        </defs>
+        <rect x="10" y="10" width="400" height="300" rx="16" fill="url(#sky)" stroke="#e2d5bd"/>
+        <path d="M10 226c52-34 84-8 126-38s72-52 118-26 88 12 146-10v148H10z" fill="#e8dcc4" opacity=".75"/>
+        <path d="M10 252c64-26 96 4 142-24s78-40 118-14 76 6 140-16v112H10z" fill="#dccbae" opacity=".7"/>
+        <circle cx="322" cy="78" r="30" fill="#f0d9b2" opacity=".85"/>
+        <g transform="translate(88 62)">
+          <path d="M110 12 L212 176 A104 104 0 0 1 8 176 Z" fill="url(#fan)" stroke="#c9a86a" stroke-width="2"/>
+          <g stroke="#c9a86a" stroke-width="1.1" opacity=".85">
+            <path d="M110 14 110 176"/><path d="M110 14 62 172"/><path d="M110 14 158 172"/>
+            <path d="M110 14 22 156"/><path d="M110 14 198 156"/>
+            <path d="M110 14 40 120"/><path d="M110 14 180 120"/>
+          </g>
+          <path d="M70 130c14-18 28-18 40 0s26 18 40 0" fill="none" stroke="#8a2f22" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="110" cy="176" r="6" fill="#8a2f22"/>
+        </g>
+        <g transform="translate(272 196)">
+          <rect x="0" y="0" width="106" height="14" rx="7" fill="#8a2f22"/>
+          <rect x="0" y="72" width="106" height="14" rx="7" fill="#8a2f22"/>
+          <rect x="6" y="12" width="94" height="62" fill="#fffdf7" stroke="#dbc9a8"/>
+          <path d="M18 30h70M18 42h54M18 54h64" stroke="#b48a3c" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+        <g fill="#8a2f22" opacity=".55">
+          <circle cx="46" cy="66" r="3"/><circle cx="62" cy="54" r="2"/><circle cx="38" cy="90" r="2.2"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 三栏门户布局 -->
+<div class="wrap layout">
+
+  <!-- 左：频道索引 -->
+  <aside class="rail rail-left" aria-label="频道索引">
+    <div class="rail-card">
+      <div class="rail-title">频道索引</div>
+      <ul class="chan-list">
+        <li><a href="#cats">唐诗名篇 <span>312</span></a></li>
+        <li><a href="#cats">宋词婉约 <span>268</span></a></li>
+        <li><a href="#cats">边塞军旅 <span>104</span></a></li>
+        <li><a href="#cats">山水田园 <span>126</span></a></li>
+        <li><a href="#cats">咏史怀古 <span>88</span></a></li>
+        <li><a href="#deep">词牌格律 <span>96</span></a></li>
+        <li><a href="#featured">诗人词人 <span>214</span></a></li>
+        <li><a href="#guide">格律入门 <span>42</span></a></li>
+        <li><a href="#news">版本与注本 <span>57</span></a></li>
+        <li><a href="#reco">意象词条 <span>73</span></a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- 中：主内容 -->
+  <main class="main-col">
+
+    <!-- 1 领域概览 -->
+    <section class="sec" id="overview">
+      <div class="sec-head"><h2>唐诗宋词领域概览</h2></div>
+      <p class="sec-note">这个索引里究竟收录哪些方向，当前哪些条目值得优先打开</p>
+      <div class="overview">
+        <p class="ov-lead">唐诗与宋词并非两个孤立的旧体文本库，而是两条相互映照的写作传统：一条以格律严整的五七言承载家国与行旅，一条以长短句容纳更细密的心绪与日常。</p>
+        <p>在唐诗一侧，主体方向包括<b>边塞军旅</b>（高适《燕歌行》、岑参《白雪歌送武判官归京》）、<b>山水田园</b>（王维《山居秋暝》、孟浩然《过故人庄》）、<b>咏史怀古</b>（刘禹锡《乌衣巷》、杜牧《赤壁》）以及<b>送别赠答</b>（王勃《送杜少府之任蜀州》、王维《送元二使安西》）。宋词一侧则以词牌为组织单位，婉约一脉有《雨霖铃》《声声慢》《蝶恋花》，豪放一脉有《念奴娇·赤壁怀古》《破阵子·为陈同甫赋壮词以寄之》。</p>
+        <p>当前值得优先打开的具体内容有三类：一是<b>词牌格律档案</b>，给出双调、字数、平仄与常见领字位置，便于判断一首词是否合律；二是<b>同题对照</b>，例如《凉州词》王之涣与王翰两首的边塞书写差异；三是<b>意象词条</b>，如“杨柳”“明月”“孤舟”“斜阳”在不同朝代的情感指向变化。三千佳丽唐诗宋词导航入口按这三层组织条目，使检索从题材进入、从词牌细化、从意象横向比较。</p>
+      </div>
+    </section>
+
+    <!-- 2 精选内容推荐 -->
+    <section class="sec" id="featured">
+      <div class="sec-head">
+        <h2>名篇精选推荐</h2>
+        <a class="sec-more" href="#rank">看热度榜单 →</a>
+      </div>
+      <p class="sec-note">按体裁标签与代表句整理，每条附可检索的类型词</p>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/tang-yan-ge-xing21/400/300" width="400" height="300" loading="lazy" alt="高适《燕歌行》边塞军旅题材条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">边塞七古</span>
+            <h3><a href="#deep">高适《燕歌行》</a></h3>
+            <p>以“战士军前半死生，美人帐下犹歌舞”对照军中苦乐，全篇四段换韵，是理解盛唐边塞诗结构层次的入口。</p>
+            <div class="card-tags"><span>盛唐</span><span>七言歌行</span><span>军中对照</span></div>
+            <div class="card-meta"><span>热度 <b>9,420</b></span><span>4 段换韵</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/song-sheng-sheng-man08/400/300" width="400" height="300" loading="lazy" alt="李清照《声声慢》婉约词条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">婉约词</span>
+            <h3><a href="#deep">李清照《声声慢·寻寻觅觅》</a></h3>
+            <p>开篇十四个叠字为词史孤例，收录平仄标注与“怎一个愁字了得”的收束分析，适合对照《醉花阴》看前后期风格落差。</p>
+            <div class="card-tags"><span>南宋</span><span>叠字</span><span>前后期对照</span></div>
+            <div class="card-meta"><span>热度 <b>8,865</b></span><span>97 字</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/tang-liang-zhou-ci14/400/300" width="400" height="300" loading="lazy" alt="王之涣《凉州词》边塞绝句条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">七绝</span>
+            <h3><a href="#deep">王之涣《凉州词》</a></h3>
+            <p>“黄河远上白云间”与“羌笛何须怨杨柳”两句构成空间与听觉的双重铺展，附与王翰同名作品的逐句对照表。</p>
+            <div class="card-tags"><span>边塞</span><span>同题对照</span><span>羌笛杨柳</span></div>
+            <div class="card-meta"><span>热度 <b>7,930</b></span><span>4 句 28 字</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/song-nian-nu-jiao33/400/300" width="400" height="300" loading="lazy" alt="苏轼《念奴娇·赤壁怀古》豪放词条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">豪放词</span>
+            <h3><a href="#deep">苏轼《念奴娇·赤壁怀古》</a></h3>
+            <p>以“大江东去”起势，把怀古、写景、自况压缩进一百字，附双调句式拆分与“人生如梦”异文说明。</p>
+            <div class="card-tags"><span>北宋</span><span>怀古</span><span>双调一百字</span></div>
+            <div class="card-meta"><span>热度 <b>9,108</b></span><span>100 字</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/tang-shan-ju-qiu-ming11/400/300" width="400" height="300" loading="lazy" alt="王维《山居秋暝》山水田园诗条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">山水田园</span>
+            <h3><a href="#deep">王维《山居秋暝》</a></h3>
+            <p>“明月松间照，清泉石上流”呈现动静相生的取景方式，收录五律对仗位置标注，便于观察中间两联的写法。</p>
+            <div class="card-tags"><span>五律</span><span>辋川</span><span>动静对照</span></div>
+            <div class="card-meta"><span>热度 <b>6,742</b></span><span>8 句 40 字</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/song-yu-lin-ling05/400/300" width="400" height="300" loading="lazy" alt="柳永《雨霖铃·寒蝉凄切》婉约词条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">慢词</span>
+            <h3><a href="#deep">柳永《雨霖铃·寒蝉凄切》</a></h3>
+            <p>铺叙手法把离别拆成“帐饮—催发—执手—酒醒”四个时段，附长调领字“对”“念”“更那堪”的位置说明。</p>
+            <div class="card-tags"><span>慢词</span><span>铺叙</span><span>领字</span></div>
+            <div class="card-meta"><span>热度 <b>7,516</b></span><span>103 字</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/tang-wu-yi-xiang27/400/300" width="400" height="300" loading="lazy" alt="刘禹锡《乌衣巷》咏史怀古诗条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">咏史七绝</span>
+            <h3><a href="#deep">刘禹锡《乌衣巷》</a></h3>
+            <p>以“旧时王谢堂前燕”完成时间跨度转换，四句不作议论，是观察咏史绝句如何以物写史的典型样本。</p>
+            <div class="card-tags"><span>金陵</span><span>以物写史</span><span>七绝</span></div>
+            <div class="card-meta"><span>热度 <b>6,208</b></span><span>4 句 28 字</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/song-po-zhen-zi19/400/300" width="400" height="300" loading="lazy" alt="辛弃疾《破阵子·为陈同甫赋壮词以寄之》豪放词条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">豪放词</span>
+            <h3><a href="#deep">辛弃疾《破阵子·为陈同甫赋壮词以寄之》</a></h3>
+            <p>前九句写军中快意，末句“可怜白发生”陡然转折，收录结句破体的格律说明与陈亮唱和背景。</p>
+            <div class="card-tags"><span>南宋</span><span>结句转折</span><span>唱和</span></div>
+            <div class="card-meta"><span>热度 <b>8,031</b></span><span>62 字</span></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-img"><img src="https://picsum.photos/seed/tang-song-du-shao-fu16/400/300" width="400" height="300" loading="lazy" alt="王勃《送杜少府之任蜀州》送别诗条目封面"></div>
+          <div class="card-body">
+            <span class="card-type">送别五律</span>
+            <h3><a href="#deep">王勃《送杜少府之任蜀州》</a></h3>
+            <p>“海内存知己，天涯若比邻”把送别从伤感转向开阔，附初唐五律定型阶段的平仄特征说明。</p>
+            <div class="card-tags"><span>初唐</span><span>五律定型</span><span>赠答</span></div>
+            <div class="card-meta"><span>热度 <b>5,884</b></span><span>8 句 40 字</span></div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 3 最新更新动态 -->
+    <section class="sec" id="updates">
+      <div class="sec-head"><h2>最新更新与条目动态</h2></div>
+      <p class="sec-note">本周新增、补录与修订的具体条目</p>
+      <div class="feed">
+        <div class="feed-item new"><span class="feed-dot"></span><div><a href="#deep">《声声慢》词牌档案</a> <span>补齐双调九十七字平仄表</span></div><time>12-03</time></div>
+        <div class="feed-item new"><span class="feed-dot"></span><div><a href="#deep">岑参《白雪歌》</a> <span>新增“瀚海阑干”句异文校记</span></div><time>12-03</time></div>
+        <div class="feed-item new"><span class="feed-dot"></span><div><a href="#featured">王维辋川组诗</a> <span>补录《辛夷坞》等 5 首</span></div><time>12-02</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#deep">《念奴娇》词牌</a> <span>新增苏轼与姜夔两体对照</span></div><time>12-02</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#cats">咏史怀古专题</a> <span>加入金陵五题完整序列</span></div><time>12-01</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#news">《全宋词》婉约卷</a> <span>补录 38 首并标校注本</span></div><time>12-01</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#featured">柳永慢词条目</a> <span>增加领字高亮显示</span></div><time>11-30</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#deep">《破阵子》结句</a> <span>补充“破体”格律争议说明</span></div><time>11-30</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#reco">意象词条“斜阳”</a> <span>扩写至晚唐至南宋 12 例</span></div><time>11-29</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#guide">格律入门路径</a> <span>新增平水韵对照表</span></div><time>11-29</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#news">注本版本页</a> <span>更新《杜诗详注》版次信息</span></div><time>11-28</time></div>
+        <div class="feed-item"><span class="feed-dot"></span><div><a href="#rank">热度榜单</a> <span>本月名篇排行重新计算</span></div><time>11-28</time></div>
+      </div>
+    </section>
+
+    <!-- 4 分类入口 -->
+    <section class="sec" id="cats">
+      <div class="sec-head"><h2>按题材与词牌分类检索</h2></div>
+      <p class="sec-note">八个可直接检索的垂类入口，点击后定位到对应条目组</p>
+      <div class="cat-grid">
+        <a class="cat" href="#featured"><b>边塞军旅</b><small>高适 岑参 王昌龄</small><em>104 条</em></a>
+        <a class="cat" href="#featured"><b>山水田园</b><small>王维 孟浩然 韦应物</small><em>126 条</em></a>
+        <a class="cat" href="#featured"><b>婉约词</b><small>李清照 柳永 秦观</small><em>268 条</em></a>
+        <a class="cat" href="#featured"><b>豪放词</b><small>苏轼 辛弃疾 张孝祥</small><em>142 条</em></a>
+        <a class="cat" href="#deep"><b>词牌格律</b><small>双调 领字 平仄</small><em>96 条</em></a>
+        <a class="cat" href="#deep"><b>咏史怀古</b><small>金陵 赤壁 姑苏</small><em>88 条</em></a>
+        <a class="cat" href="#guide"><b>送别赠答</b><small>五律 七绝 长短句</small><em>97 条</em></a>
+        <a class="cat" href="#reco"><b>意象与名句</b><small>明月 杨柳 孤舟 斜阳</small><em>73 条</em></a>
+      </div>
+    </section>
+
+    <!-- 5 深度解析 -->
+    <section class="sec" id="deep">
+      <div class="sec-head"><h2>深度解析：从体裁到判断维度</h2></div>
+      <p class="sec-note">诗与词在结构、读法与比较方式上的具体差别</p>
+      <div class="deep">
+        <p>同为旧体韵文，诗与词的第一道分界在句式是否齐整，第二道分界在是否依词牌填制。理解这两点，才能判断一条条目该按“诗题”检索还是按“词牌”检索。</p>
+
+        <h3>古诗与近体诗的区别</h3>
+        <p>古诗句数、字数、平仄相对自由，《燕歌行》属七言歌行，可换韵、可长可短；近体诗限定五律、七律、五绝、七绝，讲究平仄粘对与中间两联对仗。《山居秋暝》是五律，因此颔联“明月松间照，清泉石上流”与颈联“竹喧归浣女，莲动下渔舟”都对仗工稳。检索时若只记句子，可先按名句定位，再回看诗体。</p>
+
+        <h3>婉约与豪放并非两个封闭阵营</h3>
+        <p>这一组对照常被简化。实际上同一词人常兼有两副笔法：李清照《声声慢》属婉约，但其《渔家傲·天接云涛连晓雾》气象开阔；苏轼《念奴娇·赤壁怀古》为豪放代表，其《江城子·乙卯正月二十日夜记梦》又极沉痛细腻。判断一首词的风格，应看意象密度、句长节奏与情感落点，而不是只看作者归属。</p>
+
+        <div class="cmp">
+          <div class="cmp-panel">
+            <h4>读诗先看三处</h4>
+            <p>一看首联如何起势，二看中间两联对仗是否工整，三看尾联如何收束。三步走完，基本能判断这首诗的层次。</p>
+          </div>
+          <div class="cmp-panel">
+            <h4>读词先看三处</h4>
+            <p>一看词牌与字数是否合律，二看领字（如“对”“念”“更那堪”）如何领起下文，三看上下片如何分工与转折。</p>
+          </div>
+        </div>
+
+        <h3>词牌格律的四个判断维度</h3>
+        <ul>
+          <li><b>字数与片数</b>：《雨霖铃》双调一百零三字，《破阵子》双调六十二字，字数决定它是小令还是长调。</li>
+          <li><b>平仄与押韵</b>：同一词牌不同体式押韵位置可能不同，需以具体体式为准。</li>
+          <li><b>领字位置</b>：长调常在换头处用一字领起，读时节奏在此顿挫。</li>
+          <li><b>对仗要求</b>：部分词牌在特定位置要求对仗，如《浣溪沙》下片首二句。</li>
+        </ul>
+
+        <h3>同题对照的读法</h3>
+        <p>王之涣与王翰的《凉州词》都以边塞为背景，前者写“羌笛何须怨杨柳”的苍凉，后者写“古来征战几人回”的决绝。同题并列阅读，能看出盛唐边塞书写在情绪落点上的分岔。三千佳丽唐诗宋词导航入口在同类条目中保留这种并列关系，而非把两首合并成一条概述。</p>
+      </div>
+    </section>
+
+    <!-- 6 体验指南 / 消费路径 -->
+    <section class="sec" id="guide">
+      <div class="sec-head"><h2>阅读路径：从哪一首开始</h2></div>
+      <p class="sec-note">按投入时间与判断依据排列的进入顺序</p>
+      <ol class="steps">
+        <li><b>先读四句短制建立语感</b><span>从《凉州词》《乌衣巷》这类七绝入手，28 字读完，先感受句与句之间的转折，不必急着查典故。</span></li>
+        <li><b>再进五律，观察对仗</b><span>《山居秋暝》《送杜少府之任蜀州》都在中间两联下功夫，读时留意上下句词性是否一一对应。</span></li>
+        <li><b>转入词，先认词牌</b><span>同一词牌读两到三首，例如《蝶恋花》读晏殊与柳永，能迅速感到句式骨架固定而内容各异。</span></li>
+        <li><b>用同题对照做比较</b><span>两首《凉州词》并读，或苏轼与辛弃疾同写怀古，比较情绪落点与收束方式，比单读一首收获更大。</span></li>
+        <li><b>最后回到长调与组诗</b><span>《雨霖铃》《念奴娇》篇幅长、领字多，适合在前几步建立节奏感之后进入，读时按片分段。</span></li>
+      </ol>
+      <p style="margin-top:14px;font-size:13.3px;color:var(--muted)">判断一条目是否值得精读，可看三点：是否有明确体式标注、是否给出可比对的同类作品、是否标出关键句的格律位置。三点齐备的条目，通常能支撑一次完整精读。</p>
+    </section>
+
+    <!-- 7 FAQ -->
+    <section class="sec" id="faq">
+      <div class="sec-head"><h2>常见问题</h2></div>
+      <p class="sec-note">围绕体裁、版本与阅读顺序的高频提问</p>
+
+      <details class="faq" open>
+        <summary>唐诗和宋词在阅读方法上最大的区别是什么？</summary>
+        <div class="a">诗看句与句之间的对仗和转折，词看词牌骨架与上下片分工。读诗可先找中间两联，读词应先确认字数与押韵位置，再看领字如何带出下文。</div>
+      </details>
+      <details class="faq">
+        <summary>第一次接触古典诗词，从哪一首开始比较好？</summary>
+        <div class="a">建议从七绝开始，如王之涣《凉州词》或刘禹锡《乌衣巷》，四句 28 字，篇幅短、转折清楚。读完两到三首再进五律，最后读长调词。</div>
+      </details>
+      <details class="faq">
+        <summary>《声声慢》为什么开篇连用十四个叠字？</summary>
+        <div class="a">“寻寻觅觅，冷冷清清，凄凄惨惨戚戚”以叠字模拟反复搜寻而不得的动作与心境，把情绪拆成动作、环境、感受三层，是词史中少见的处理方式，也带来格律上的特殊讨论。</div>
+      </details>
+      <details class="faq">
+        <summary>同一个词牌，不同作者写的字数会不一样吗？</summary>
+        <div class="a">会。词牌存在多种体式，例如《念奴娇》有苏轼体与姜夔体，字数和句读位置略有差异。检索时应以具体体式为准，不能只看词牌名。</div>
+      </details>
+      <details class="faq">
+        <summary>边塞诗里的“杨柳”“羌笛”通常指什么？</summary>
+        <div class="a">“杨柳”多关联折柳送别的习俗，“羌笛”是边地乐器，二者合用常指向思归与离愁。在《凉州词》中，“羌笛何须怨杨柳”正是借这两样事物把边塞荒寒与乡思连在一起。</div>
+      </details>
+      <details class="faq">
+        <summary>不同注本对同一首诗的异文该怎么处理？</summary>
+        <div class="a">先确认底本，再对照校记。例如“人生如梦”与“人间如梦”并存于不同版本，阅读时以所用注本为准，同时保留异文说明，避免把一种写法当成唯一正解。</div>
+      </details>
+    </section>
+
+    <!-- 8 用户评论 -->
+    <section class="sec" id="comments">
+      <div class="sec-head"><h2>读者评论</h2></div>
+      <p class="sec-note">围绕具体条目与体裁的真实阅读反馈</p>
+      <div class="comments">
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8a2f22">林</span><b>林间听雨</b><time>12-03</time></div><p>按词牌查《雨霖铃》确实方便，领字位置标出来之后，读长调不再一口气憋到底。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#2f6b5e">陈</span><b>陈州旧客</b><time>12-03</time></div><p>两首《凉州词》并排放，差距一下就出来了。王之涣更苍凉，王翰更决绝。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#b48a3c">苏</span><b>苏堤春晓</b><time>12-02</time></div><p>《山居秋暝》的对仗标注有用，以前只觉得画面好，现在能看出中间两联怎么咬合。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8a2f22">何</span><b>何处惹尘埃</b><time>12-02</time></div><p>《声声慢》叠字那段写得比一般赏析细，至少解释了为什么不是单纯堆砌。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#2f6b5e">周</span><b>周南小吏</b><time>12-02</time></div><p>婉约豪放的划分讲得克制，没有硬把作者分成两队，这点认可。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#b48a3c">沈</span><b>沈园旧梦</b><time>12-01</time></div><p>《破阵子》结句的破体说明查了好几处才找到，这里讲得比较清楚。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8a2f22">吴</span><b>吴门书生</b><time>12-01</time></div><p>版本页更新到《杜诗详注》的版次了，做注释时能对上页码，省事。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#2f6b5e">郑</span><b>郑风子衿</b><time>11-30</time></div><p>意象词条里“斜阳”扩到十二例，晚唐到南宋的用法差别挺明显。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#b48a3c">黄</span><b>黄州夜读</b><time>11-30</time></div><p>《念奴娇》苏体姜体对照很实用，以前一直以为同一词牌字数必然固定。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8a2f22">顾</span><b>顾影自怜</b><time>11-29</time></div><p>平水韵对照表对入门者友好，不过如果能按韵部再分组会更省查找时间。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#2f6b5e">许</span><b>许都闲人</b><time>11-29</time></div><p>金陵五题按序列排下来才看出刘禹锡的组诗结构，单看《乌衣巷》少了一半意思。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#b48a3c">冯</span><b>冯唐易老</b><time>11-28</time></div><p>《燕歌行》四段换韵的分法有点争议，我读的注本分成三段，建议标一下依据。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8a2f22">蒋</span><b>蒋山夜雪</b><time>11-28</time></div><p>热度榜把《念奴娇》排第一不意外，但《燕歌行》应该再往前一点。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#2f6b5e">韩</span><b>韩江钓叟</b><time>11-27</time></div><p>第一次读词就是从《蝶恋花》开始，这里推荐先读晏殊与柳永，顺序合理。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#b48a3c">魏</span><b>魏阙浮云</b><time>11-27</time></div><p>《白雪歌》异文校记补得及时，之前一直困惑“瀚海阑干”两种写法。</p></div>
+        <div class="cmt"><div class="cmt-top"><span class="avatar" style="background:#8a2f22">曹</span><b>曹溪一勺</b><time>11-26</time></div><p>整体条目偏唐诗，宋诗部分稍薄，期待补一些黄庭坚和陆游的条目。</p></div>
+      </div>
+    </section>
+
+    <!-- 9 相关资讯 -->
+    <section class="sec" id="news">
+      <div class="sec-head"><h2>相关资讯</h2></div>
+      <p class="sec-note">版本、注本与专题层面的近期动态</p>
+      <div class="news">
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/quan-song-ci-bulu42/600/400" width="600" height="400" loading="lazy" alt="《全宋词》婉约卷补录工作的文献照片">
+          <div>
+            <h3><a href="#updates">《全宋词》婉约卷补录 38 首</a></h3>
+            <p>新增条目附注本来源与异文校记，主要涉及秦观、周邦彦两家。</p>
+            <time>2026-12-01</time>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/ci-pai-ge-lv-dangan07/600/400" width="600" height="400" loading="lazy" alt="词牌格律档案页面的平仄标注截图">
+          <div>
+            <h3><a href="#deep">词牌格律档案扩充至 96 种</a></h3>
+            <p>新增《兰陵王》《六丑》等长调体式，补齐领字与对仗位置。</p>
+            <time>2026-11-30</time>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/wang-wei-wang-chuan18/600/400" width="600" height="400" loading="lazy" alt="王维辋川组诗相关山水图景">
+          <div>
+            <h3><a href="#featured">王维辋川组诗补录五首</a></h3>
+            <p>《辛夷坞》《栾家濑》等入编，与《山居秋暝》形成同一取景体系。</p>
+            <time>2026-11-29</time>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/jin-ling-wu-ti25/600/400" width="600" height="400" loading="lazy" alt="金陵五题咏史怀古专题配图">
+          <div>
+            <h3><a href="#cats">金陵五题专题整理完成</a></h3>
+            <p>《石头城》《乌衣巷》等五首按原序排列，附地理与时间线说明。</p>
+            <time>2026-11-28</time>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/ping-shui-yun-dui-zhao31/600/400" width="600" height="400" loading="lazy" alt="平水韵韵部对照表页面">
+          <div>
+            <h3><a href="#guide">平水韵对照表上线</a></h3>
+            <p>按一百零六韵部分组，支持按韵部反查近体诗用韵实例。</p>
+            <time>2026-11-27</time>
+          </div>
+        </article>
+        <article class="news-item">
+          <img src="https://picsum.photos/seed/du-shi-xiang-zhu-ban-ci09/600/400" width="600" height="400" loading="lazy" alt="《杜诗详注》不同版次的书影">
+          <div>
+            <h3><a href="#news">《杜诗详注》版次信息更新</a></h3>
+            <p>补充近年重印本页码对照，便于引用时核对卷次与篇目位置。</p>
+            <time>2026-11-26</time>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10 相关推荐 -->
+    <section class="sec" id="reco">
+      <div class="sec-head"><h2>延伸方向推荐</h2></div>
+      <p class="sec-note">从已读条目向外延伸的具体方向与意象词条</p>
+      <div class="reco">
+        <a href="#deep">高适岑参边塞对照 <i>对照</i></a>
+        <a href="#deep">《浣溪沙》对仗位置 <i>词牌</i></a>
+        <a href="#deep">苏轼辛弃疾怀古词比较 <i>比较</i></a>
+        <a href="#reco">意象“孤舟”用法流变 <i>意象</i></a>
+        <a href="#deep">《蝶恋花》晏殊与柳永 <i>同调</i></a>
+        <a href="#guide">近体诗平仄粘对入门 <i>格律</i></a>
+        <a href="#news">宋词注本选择与引用 <i>版本</i></a>
+        <a href="#reco">“明月”在唐宋两代的差异 <i>意象</i></a>
+      </div>
+    </section>
+
+    <!-- 11 热门榜单 -->
+    <section class="sec" id="rank">
+      <div class="sec-head"><h2>本月热门条目榜</h2></div>
+      <p class="sec-note">按站内打开与收藏综合计算，每月重排</p>
+      <ol class="rank">
+        <li><a href="#deep">苏轼《念奴娇·赤壁怀古》</a><span class="bar"><i style="width:96%"></i></span></li>
+        <li><a href="#deep">高适《燕歌行》</a><span class="bar"><i style="width:91%"></i></span></li>
+        <li><a href="#deep">李清照《声声慢》</a><span class="bar"><i style="width:88%"></i></span></li>
+        <li><a href="#deep">辛弃疾《破阵子》</a><span class="bar"><i style="width:84%"></i></span></li>
+        <li><a href="#deep">柳永《雨霖铃》</a><span class="bar"><i style="width:79%"></i></span></li>
+        <li><a href="#deep">王之涣《凉州词》</a><span class="bar"><i style="width:75%"></i></span></li>
+        <li><a href="#deep">王维《山居秋暝》</a><span class="bar"><i style="width:71%"></i></span></li>
+        <li><a href="#deep">刘禹锡《乌衣巷》</a><span class="bar"><i style="width:66%"></i></span></li>
+        <li><a href="#deep">王勃《送杜少府之任蜀州》</a><span class="bar"><i style="width:61%"></i></span></li>
+        <li><a href="#deep">岑参《白雪歌送武判官归京》</a><span class="bar"><i style="width:57%"></i></span></li>
+      </ol>
+    </section>
+
+  </main>
+
+  <!-- 右：辅助栏 -->
+  <aside class="rail rail-right" aria-label="辅助信息">
+    <div class="rail-card">
+      <div class="rail-title">热读条目</div>
+      <div class="aux-block">
+        <ol class="hot-list">
+          <li><a href="#deep">念奴娇·赤壁怀古</a><em>9.1k</em></li>
+          <li><a href="#deep">燕歌行</a><em>8.8k</em></li>
+          <li><a href="#deep">声声慢·寻寻觅觅</a><em>8.6k</em></li>
+          <li><a href="#deep">破阵子·壮词</a><em>8.0k</em></li>
+          <li><a href="#deep">雨霖铃·寒蝉凄切</a><em>7.5k</em></li>
+          <li><a href="#deep">凉州词（王之涣）</a><em>7.0k</em></li>
+        </ol>
+      </div>
+
+      <div class="aux-block">
+        <div class="aux-h">近七日更新</div>
+        <ul class="updates">
+          <li><time>12-03</time><span>《声声慢》平仄表补齐</span></li>
+          <li><time>12-02</time><span>辋川组诗补录 5 首</span></li>
+          <li><time>12-01</time><span>婉约卷补录 38 首</span></li>
+          <li><time>11-30</time><span>《兰陵王》体式入档</span></li>
+          <li><time>11-29</time><span>意象“斜阳”扩写</span></li>
+          <li><time>11-28</time><span>热度榜月度重排</span></li>
+        </ul>
+      </div>
+
+      <div class="aux-block">
+        <div class="aux-h">常用检索词</div>
+        <div class="tag-cloud">
+          <a href="#deep">词牌格律</a>
+          <a href="#deep">边塞七古</a>
+          <a href="#deep">双调领字</a>
+          <a href="#featured">婉约词</a>
+          <a href="#featured">豪放词</a>
+          <a href="#guide">平水韵</a>
+          <a href="#reco">意象流变</a>
+          <a href="#news">异文校记</a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+</div>
+
+<div class="wrap"><div class="no-result" id="noResult" role="status">未找到匹配的条目，可尝试检索“凉州词”“声声慢”“词牌”或诗人姓名。</div></div>
+
+<!-- 页尾 -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">
+          <svg width="28" height="28" viewBox="0 0 40 40" role="img" aria-label="卷轴标志">
+            <rect x="3" y="6" width="34" height="28" rx="5" fill="#b48a3c"/>
+            <rect x="6.5" y="9.5" width="27" height="21" rx="3" fill="#241d16"/>
+            <path d="M11 15.5h18M11 20h13M11 24.5h16" stroke="#e8d9bd" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span>三千佳丽唐诗宋词导航入口</span>
+        </div>
+        <p>面向古典诗词阅读者的分类索引，按题材、词牌与意象组织条目，提供体裁标注、同题对照与格律位置说明，便于逐层检索与精读。</p>
+      </div>
+      <div>
+        <h4>题材频道</h4>
+        <ul>
+          <li><a href="#cats">边塞军旅</a></li>
+          <li><a href="#cats">山水田园</a></li>
+          <li><a href="#cats">咏史怀古</a></li>
+          <li><a href="#guide">送别赠答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>词牌与格律</h4>
+        <ul>
+          <li><a href="#deep">词牌格律档案</a></li>
+          <li><a href="#deep">双调与领字</a></li>
+          <li><a href="#guide">平水韵对照</a></li>
+          <li><a href="#reco">意象词条</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>使用说明</h4>
+        <ul>
+          <li><a href="#overview">领域概览</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#news">版本与注本</a></li>
+          <li><a href="#rank">热门榜单</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>条目热度、更新时间等为站内示例数据，仅供检索排序参考。</span>
+      <span class="sep">|</span>
+      <span>所收作品均为公有领域古典文本，注本信息以公开出版物为准。</span>
+      <span class="sep">|</span>
+      <span>© 2026 三千佳丽唐诗宋词导航入口</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var menuBtn = document.getElementById('menuBtn');
+  var nav = document.getElementById('mainNav');
+  if(menuBtn && nav){
+    menuBtn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    nav.addEventListener('click', function(e){
+      if(e.target.tagName === 'A' && window.innerWidth <= 1024){
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+
+  /* 本地检索：在卡片、动态、榜单、资讯中查找可见文字 */
+  var input = document.getElementById('siteSearch');
+  var btn = document.getElementById('searchBtn');
+  var noResult = document.getElementById('noResult');
+  var targets = [].slice.call(document.querySelectorAll('.card, .feed-item, .rank li, .news-item, .reco a, .cat'));
+
+  function runSearch(){
+    var q = (input.value || '').trim().toLowerCase();
+    if(!q){
+      targets.forEach(function(el){ el.classList.remove('is-hidden'); });
+      noResult.classList.remove('show');
+      return;
+    }
+    var hit = 0;
+    targets.forEach(function(el){
+      var text = (el.textContent || '').toLowerCase();
+      var match = text.indexOf(q) !== -1;
+      el.classList.toggle('is-hidden', !match);
+      if(match) hit++;
+    });
+    noResult.classList.toggle('show', hit === 0);
+    if(hit === 0){ noResult.textContent = '未找到与“' + input.value.trim() + '”匹配的条目，可尝试“凉州词”“声声慢”“词牌”或诗人姓名。'; }
+  }
+
+  if(input && btn){
+    btn.addEventListener('click', runSearch);
+    input.addEventListener('input', runSearch);
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+      if(e.key === 'Escape'){ input.value=''; runSearch(); }
+    });
+  }
+})();
+</script>
+</body>
+  </html>
